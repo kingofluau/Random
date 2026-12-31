@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kitty's Utility Tool</title>
+<meta name="claude:search" content="Interface preview of a browser extension called Kitty's Utility Tool. A dark popup with purple on/off switches for ad, pop-up and cookie notice blocking, page and image tools, a 10% to 600% volume slider, and a settings screen. The controls move but do not change any website yet.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main id="home">
+  <header>
+    <svg class="cat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5 8.6 7a10.5 10.5 0 0 1 6.8 0L20 3.5V13a8 7.5 0 0 1-16 0z"/><path d="M9 12v1.2M15 12v1.2M11 16.2l1 .8 1-.8"/></svg>
+    <h1>Kitty's Utility Tool</h1>
+  </header>
+
+  <label class="row site" for="site">
+    <span class="text"><b>KUT on this site</b><small id="siteState">On for youtube.com</small></span>
+    <input type="checkbox" role="switch" id="site" checked>
+  </label>
+
+  <fieldset id="tools">
+    <legend class="sr">Tools</legend>
+    <div id="rows" class="card"></div>
+    <section class="card volume" id="volumeCard">
+      <div class="volhead">
+        <label for="volume">Volume</label>
+        <button type="button" id="reset" hidden>Reset</button>
+        <output id="volumeOut" for="volume">100%</output>
+      </div>
+      <input type="range" id="volume" min="10" max="600" step="10" value="100">
+      <div class="ends"><span>10%</span><span id="warn" role="status"></span><span>600%</span></div>
+    </section>
+  </fieldset>
+
+  <button type="button" class="foot" id="openSettings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>
+    Settings
+  </button>
+</main>
+
+<main id="settings" hidden>
+  <header>
+    <button type="button" class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+    <h1 tabindex="-1" id="settingsTitle">Settings</h1>
+  </header>
+
+  <label class="row card" for="dark">
+    <span class="text"><b>Dark Mode</b><small>Makes websites dark</small></span>
+    <input type="checkbox" role="switch" id="dark">
+  </label>
+
+  <h2>Hidden elements</h2>
+  <ul class="card" id="hiddenList"></ul>
+  <p class="note">Example items. Yours will show here once Element Hider works.</p>
+
+  <h2>Why KUT asks for access</h2>
+  <p class="card about">To block ads and hide things, KUT has to read and change the pages you visit. It does this on your device and never collects your data.</p>
+
+  <button type="button" class="foot" id="resetAll">Reset all settings</button>
+  <p class="note" id="resetMsg" role="status">Version 0.1.0, UI only</p>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

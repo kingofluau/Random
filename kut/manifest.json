@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Kitty's Utility Tool",
+  "short_name": "KUT",
+  "version": "0.1.0",
+  "description": "Block ads, pop-ups and cookie notices, boost volume and more. UI only for now.",
+  "icons": { "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Kitty's Utility Tool", "default_popup": "popup.html" },
+  "browser_specific_settings": { "gecko": { "id": "kut@kitty.example" }, "gecko_android": {} }
+}
