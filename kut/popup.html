@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kitty's Utility Tool</title>
-<meta name="claude:search" content="Interface preview of a browser extension called Kitty's Utility Tool. A dark popup with purple on/off switches for ad, pop-up and cookie notice blocking, page and image tools, a 10% to 600% volume slider, and a settings screen. The controls move but do not change any website yet.">
+<meta name="claude:search" content="Interface preview of a browser extension called Kitty's Utility Tool. A dark popup over a photo of a cat, with a real cat photo beside each purple on/off switch for ad, pop-up and cookie notice blocking and other tools, a 10% to 600% volume slider, and a settings screen. The controls move but do not change any website yet.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="popup.css">
 </head>
@@ -11,11 +11,12 @@
 <main id="home">
   <header>
     <svg class="cat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5 8.6 7a10.5 10.5 0 0 1 6.8 0L20 3.5V13a8 7.5 0 0 1-16 0z"/><path d="M9 12v1.2M15 12v1.2M11 16.2l1 .8 1-.8"/></svg>
-    <h1>Kitty's Utility Tool</h1>
+    <div><h1>Kitty's Utility Tool</h1><p>Hey! What's bugging you today?</p></div>
   </header>
 
   <label class="row site" for="site">
-    <span class="text"><b>KUT on this site</b><small id="siteState">On for youtube.com</small></span>
+    <img id="siteCat" src="cats/waving.jpg" alt="">
+    <span class="text"><b>KUT on this site</b><small id="siteState">Looking after youtube.com</small></span>
     <input type="checkbox" role="switch" id="site" checked>
   </label>
 
@@ -24,6 +25,7 @@
     <div id="rows" class="card"></div>
     <section class="card volume" id="volumeCard">
       <div class="volhead">
+        <img id="volumeCat" src="cats/sunglasses.jpg" alt="">
         <label for="volume">Volume</label>
         <button type="button" id="reset" hidden>Reset</button>
         <output id="volumeOut" for="volume">100%</output>
@@ -46,19 +48,20 @@
   </header>
 
   <label class="row card" for="dark">
-    <span class="text"><b>Dark Mode</b><small>Makes websites dark</small></span>
+    <img src="cats/butterfly.jpg" alt="">
+    <span class="text"><b>Dark Mode</b><small>Easier on your eyes at night</small></span>
     <input type="checkbox" role="switch" id="dark">
   </label>
 
   <h2>Hidden elements</h2>
   <ul class="card" id="hiddenList"></ul>
-  <p class="note">Example items. Yours will show here once Element Hider works.</p>
+  <p class="note">These two are just examples. Yours will show up here once Element Hider works.</p>
 
-  <h2>Why KUT asks for access</h2>
-  <p class="card about">To block ads and hide things, KUT has to read and change the pages you visit. It does this on your device and never collects your data.</p>
+  <h2>Why does KUT need access to websites?</h2>
+  <div class="card about"><img src="cats/orange.jpg" alt=""><p>It can't block an ad it can't see. KUT looks at the page you're on so it can clean it up. That all happens on your device, and we don't collect any of it.</p></div>
 
-  <button type="button" class="foot" id="resetAll">Reset all settings</button>
-  <p class="note" id="resetMsg" role="status">Version 0.1.0, UI only</p>
+  <button type="button" class="foot" id="resetAll">Reset everything</button>
+  <p class="note" id="resetMsg" role="status">Version 0.1.0. Just the looks for now. Cat photos from Unsplash.</p>
 </main>
 <script src="popup.js"></script>
 </body>
